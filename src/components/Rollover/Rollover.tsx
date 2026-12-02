@@ -33,6 +33,7 @@ export function Rollover({
     const height = rect?.height || 0;
     const captionHeight = height - CAPTION_PADDING_VERTICAL;
     const maxHeight = height > 0 ? Math.min(IDEAL_MAX_HEIGHT, captionHeight) : IDEAL_MAX_HEIGHT;
+    const maxLines = Math.max(1, Math.floor(maxHeight / LINE_HEIGHT));
 
     if (disabled) {
         return <>{children}</>;
@@ -69,9 +70,7 @@ export function Rollover({
                         className="prezly-slate-image-rollover__caption-text"
                         ref={ref as RefObject<HTMLSpanElement>}
                     >
-                        <MultilineEllipsis maxHeight={maxHeight}>
-                            {caption.trim()}
-                        </MultilineEllipsis>
+                        <MultilineEllipsis maxLines={maxLines}>{caption.trim()}</MultilineEllipsis>
                     </span>
                 </span>
             </span>

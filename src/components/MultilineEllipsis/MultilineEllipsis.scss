@@ -1,0 +1,6 @@
+.prezly-slate-multiline-ellipsis {
+    // The number of lines comes from the `-webkit-line-clamp` inline style.
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

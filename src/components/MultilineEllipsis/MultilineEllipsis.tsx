@@ -1,56 +1,27 @@
-'use client';
+import classNames from 'classnames';
 
-import { Component, createRef, memo } from 'react';
-import shave from 'shave';
+import './MultilineEllipsis.scss';
 
 interface Props {
     children: string;
-    maxHeight: number;
     className?: string;
+    maxLines: number;
 }
 
-class MultilineEllipsis extends Component<Props> {
-    static defaultProps = {
-        className: '',
-    };
-
-    containerRef = createRef<HTMLSpanElement>();
-
-    componentDidMount() {
-        this.applyMultilineEllipsis();
-        // Re-apply ellipsis after fonts are loaded.
-        window.addEventListener('load', this.applyMultilineEllipsis);
-        window.addEventListener('resize', this.applyMultilineEllipsis);
-    }
-
-    componentDidUpdate() {
-        this.applyMultilineEllipsis();
-    }
-
-    componentWillUnmount() {
-        window.removeEventListener('load', this.applyMultilineEllipsis);
-        window.removeEventListener('resize', this.applyMultilineEllipsis);
-    }
-
-    applyMultilineEllipsis = () => {
-        const { maxHeight } = this.props;
-
-        // Ref is always available in componentDidMount or after,
-        // cast the type to make TypeScript happy.
-        shave(this.containerRef.current as HTMLSpanElement, maxHeight);
-    };
-
-    render() {
-        const { children: text, className } = this.props;
-
-        return (
-            <span className={className} ref={this.containerRef} title={text}>
-                {text}
-            </span>
-        );
-    }
+/**
+ * Shows the text on at most `maxLines` lines and ends it with "…" when it is longer.
+ *
+ * The browser cuts the text with CSS. We do not change the text in the page, so browser
+ * translators (Edge, Safari) can change the markup without breaking the component (DEV-25157).
+ */
+export function MultilineEllipsis({ children: text, className, maxLines }: Props) {
+    return (
+        <span
+            className={classNames('prezly-slate-multiline-ellipsis', className)}
+            style={{ WebkitLineClamp: maxLines }}
+            title={text}
+        >
+            {text}
+        </span>
+    );
 }
-
-const MemoMultilineEllipsis = memo(MultilineEllipsis);
-
-export { MemoMultilineEllipsis as MultilineEllipsis };
