@@ -28,21 +28,38 @@ describe('MultilineEllipsis', () => {
         }
     });
 
-    it('keeps the full text in the page and shows it as a tooltip', () => {
-        const { container } = render(<MultilineEllipsis maxLines={3}>{TEXT}</MultilineEllipsis>);
-        const element = container.firstElementChild as HTMLElement;
+    function renderCaption(maxLines: number) {
+        const { container } = render(
+            <MultilineEllipsis maxLines={maxLines}>{TEXT}</MultilineEllipsis>,
+        );
+        // Themes style the outer element. The inner element holds the text and the line limit.
+        const outer = container.firstElementChild as HTMLElement;
+        const inner = outer.querySelector('.prezly-slate-multiline-ellipsis') as HTMLElement;
+        return { outer, inner };
+    }
 
-        expect(element.textContent).toBe(TEXT);
-        expect(element.getAttribute('title')).toBe(TEXT);
-        expect(element.children).toHaveLength(0);
+    it('keeps the full text in the page and shows it as a tooltip', () => {
+        const { outer, inner } = renderCaption(3);
+
+        expect(outer.getAttribute('title')).toBe(TEXT);
+        expect(inner.textContent).toBe(TEXT);
+        expect(inner.children).toHaveLength(0);
     });
 
     it('asks the browser to cut the text after the given number of lines', () => {
-        const { container } = render(<MultilineEllipsis maxLines={2}>{TEXT}</MultilineEllipsis>);
-        const element = container.firstElementChild as HTMLElement;
+        const { inner } = renderCaption(2);
 
-        expect(element.classList.contains('prezly-slate-multiline-ellipsis')).toBe(true);
-        expect(element.style.getPropertyValue('-webkit-line-clamp')).toBe('2');
+        expect(inner.style.getPropertyValue('-webkit-line-clamp')).toBe('2');
+    });
+
+    it('keeps the line limit off the element that themes style', () => {
+        const { outer, inner } = renderCaption(3);
+
+        // Themes set `display: inline-block` on the direct child of the caption box.
+        // A line limit only works with `display: -webkit-box`, so it is on the inner element.
+        expect(outer.classList.contains('prezly-slate-multiline-ellipsis')).toBe(false);
+        expect(outer.style.getPropertyValue('-webkit-line-clamp')).toBe('');
+        expect(inner.parentElement).toBe(outer);
     });
 
     it('does not fail on window resize after a browser translator changes the markup', () => {
@@ -53,13 +70,12 @@ describe('MultilineEllipsis', () => {
         }
         window.addEventListener('error', onError);
 
-        const { container } = render(<MultilineEllipsis maxLines={3}>{TEXT}</MultilineEllipsis>);
-        const element = container.firstElementChild as HTMLElement;
+        const { inner } = renderCaption(3);
 
         // Edge's translator moves the text of the caption into a <font> tag.
         const font = document.createElement('font');
-        font.append(...element.childNodes);
-        element.append(font);
+        font.append(...inner.childNodes);
+        inner.append(font);
 
         window.dispatchEvent(new Event('resize'));
         window.removeEventListener('error', onError);
