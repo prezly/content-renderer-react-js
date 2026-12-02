@@ -237,9 +237,6 @@ importers:
       resize-observer-polyfill:
         specifier: ^1.5.1
         version: 1.5.1
-      shave:
-        specifier: ^5.1.0
-        version: 5.1.0
       social-links:
         specifier: ^1.15.1
         version: 1.15.1
@@ -6552,9 +6549,6 @@ packages:
     peerDependenciesMeta:
       '@types/node':
         optional: true
-
-  shave@5.1.0:
-    resolution: {integrity: sha512-WLL/4JZyRpfvRP/n+rODovGQuieF+m4QTp4gThKTx69ATLIq7wX3vWvo+iPBjG5JVvzsOA5pNc2rSniGcP3hUg==}
 
   shebang-command@2.0.0:
     resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
@@ -14076,8 +14070,6 @@ snapshots:
       '@img/sharp-win32-x64': 0.35.4
       '@types/node': 22.20.1
     optional: true
-
-  shave@5.1.0: {}
 
   shebang-command@2.0.0:
     dependencies:
